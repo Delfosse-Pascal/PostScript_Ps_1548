@@ -529,19 +529,19 @@ html body #console, html body #console input, html body #roue { font-family: var
 .cs-aide { margin: .6rem .2rem 0; font: 600 .78rem var(--mono); color: var(--texte); }
 /* Spectacle plein écran */
 html body dialog.spectacle { width: 100vw; height: 100vh; max-width: none; max-height: none; margin: 0; border: 0; border-radius: 0; background: #0b0710; color: #fff6dc; overflow: hidden; }
-.sp-scene { position: relative; width: 100%; height: 100%; display: grid; place-items: center; }
+.sp-scene { position: relative; width: 100%; height: 100%; display: grid; place-items: center; background: inherit; }
 .sp-feuille { position: absolute !important; left: 50%; top: 45%; height: min(76vh, 113vw); aspect-ratio: 1100 / 1556; translate: -50% -50%; opacity: 0; transition: opacity 1.2s; border: 3px solid #d4af37; box-shadow: 0 0 90px color-mix(in srgb, var(--c1, #d4af37) 50%, transparent); }
 .sp-feuille.vue { opacity: 1; animation: kenburns 7.5s linear both; }
 @keyframes kenburns { from { transform: scale(.94); } to { transform: translate(var(--dx, 0), var(--dy, 0)) scale(1.08); } }
-.sp-legende { position: absolute; left: 24px; bottom: 24px; max-width: min(640px, calc(100vw - 48px)); padding: .8rem 1.1rem; border-radius: 12px; color: #fff6dc; background: rgba(11, 7, 16, .86); border: 1px solid rgba(255, 246, 220, .45); }
+.sp-legende { position: absolute; left: 24px; bottom: 24px; max-width: min(640px, calc(100vw - 58px - 17rem)); padding: .8rem 1.1rem; border-radius: 12px; color: #fff6dc; background: rgba(11, 7, 16, .86); border: 1px solid rgba(255, 246, 220, .45); }
 .sp-legende h2 { margin: 0; font: 600 1.5rem var(--titre); color: #fff6dc; overflow-wrap: anywhere; }
 .sp-legende p { margin: .2rem 0 0; font: 600 .85rem var(--mono); color: #fff6dc; }
 .sp-commandes { position: absolute; right: 24px; bottom: 24px; display: flex; gap: .4rem; }
 .sp-commandes .dlg-fermer { position: static; width: auto; height: auto; border-radius: 8px; font-size: .82rem; }
 
 /* 17. Messages */
-#toasts { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 99990; display: grid; gap: .4rem; justify-items: center; pointer-events: none; width: max-content; max-width: calc(100vw - 24px); }
-html:has(dialog[open]) #toasts { bottom: auto; top: 14px; }
+#toasts { position: fixed; inset: auto auto 24px 50%; margin: 0; padding: 0; border: 0; background: none; overflow: visible; transform: translateX(-50%); z-index: 99990; display: grid; gap: .4rem; justify-items: center; pointer-events: none; width: max-content; max-width: calc(100vw - 24px); }
+html:has(dialog[open]) #toasts { inset: 14px auto auto 50%; }
 html body .toast { display: flex; align-items: center; gap: .5rem; padding: .55rem 1rem; border-radius: 10px; font: 600 .92rem var(--ui); color: #fff6dc !important; background: #0b0710 !important;
   border: 1px solid #d4af37; box-shadow: 0 14px 34px -12px #000; animation: toast .35s var(--ressort) both; }
 .toast i { width: 14px; height: 14px; border-radius: 50%; background: var(--c, transparent); box-shadow: 0 0 0 1.5px #fff6dc; flex: none; }
@@ -629,7 +629,7 @@ html.js-revele .revele { transition: translate .9s var(--doux), scale .9s var(--
   .mur { grid-template-columns: repeat(auto-fill, minmax(min(100%, 140px), 1fr)); gap: .5rem; }
   html body nav.social-menu .social-label { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   html body nav.social-menu a { padding: .5rem .7rem !important; }
-  .sp-commandes { left: 24px; right: auto; bottom: auto; top: 24px; }
+  .sp-legende { max-width: calc(100vw - 48px); } .sp-commandes { left: 24px; right: auto; bottom: auto; top: 24px; }
   html body .ancre-menu nav.menu ul { flex-wrap: nowrap !important; justify-content: safe center !important; overflow-x: auto; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, #000 80%, transparent) !important; mask-image: linear-gradient(90deg, #000 80%, transparent) !important; } html body .ancre-menu nav.menu a { white-space: nowrap !important; }
 }
 @media (max-width: 520px) {

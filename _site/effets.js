@@ -33,7 +33,7 @@ var distant = null;
 function lireDistant() {
   var v = null; try { v = JSON.parse(S.lire("piste") || "null"); } catch (e) { v = null; }
   var s = v && S.lire("lecture") === "1" ? S.son(v.sp) : null;
-  if (!s) { distant = null; return; }
+  if (!s || v.n !== s.nom) { distant = null; return; } // le lecteur d'un autre site
   distant = { s: s, t: +v.t || 0, at: +v.at || Date.now(), sp: distant && distant.s === s ? distant.sp : null };
   spectreDe(s, function (sp) { if (distant && distant.s === s) distant.sp = sp; });
   if (!bouclage) bouclage = requestAnimationFrame(boucleSpectre);
@@ -493,12 +493,13 @@ function ouvrirSpectacle(depuis) {
     sp = S.dialogue("spectacle", "sp-titre", "<div class=\"sp-scene\"><span class=\"encre sp-feuille\"><img alt=\"\"></span><span class=\"encre sp-feuille\"><img alt=\"\"></span><div class=\"sp-legende\"><h2 id=\"sp-titre\"></h2><p></p></div>" +
       "<div class=\"sp-commandes\">" + mini("data-sp=\"-1\" aria-label=\"Précédente\"", "←") + mini("data-sp=\"pause\" aria-pressed=\"false\"", "❚❚ Pause") + mini("data-sp=\"1\" aria-label=\"Suivante\"", "→") + mini("", "✕ Fermer", "mini dlg-fermer") + "</div></div>", "spectacle");
     sp.addEventListener("click", function (e) { var b = e.target.closest("[data-sp]"); if (!b) return; var v = b.getAttribute("data-sp"); if (v === "pause") { spPause = !spPause; b.setAttribute("aria-pressed", String(spPause)); b.textContent = spPause ? "▶ Reprendre" : "❚❚ Pause"; programmer(); } else suivante(+v); });
-    sp.addEventListener("keydown", function (e) { if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); suivante(e.key === "ArrowRight" ? 1 : -1); } else if (e.key === " ") { e.preventDefault(); sp.querySelector("[data-sp=pause]").click(); } });
+    sp.addEventListener("keydown", function (e) { if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); suivante(e.key === "ArrowRight" ? 1 : -1); } else if (e.key === " " && !e.target.closest(".dlg-fermer")) { e.preventDefault(); sp.querySelector("[data-sp=pause]").click(); } });
     sp.addEventListener("ferme", function () { spectacle.ouvert = false; clearTimeout(spTimer); if (verrou) { verrou.release().catch(function () {}); verrou = null; } if (D.fullscreenElement) D.exitFullscreen().catch(function () {}); etat.plaque = null; majCouleurs(); });
-    D.addEventListener("fullscreenchange", function () { spectacle.pleinEcran = !!D.fullscreenElement; });
+    D.addEventListener("fullscreenchange", function () { var f = spectacle.pleinEcran = D.fullscreenElement === scene; if (f && !sp.open) D.exitFullscreen().then(sp._rendre, function () {}); else if (!f && sp.open && !(D.activeElement && D.activeElement.closest("dialog[open]:not(#spectacle)"))) sp.close(); }); // un seul Échap ferme tout
   }
   spectacle.ouvert = true; spI = null; S.ouvrirDlg(sp, depuis || D.activeElement);
-  try { if (sp.requestFullscreen && !reduit()) sp.requestFullscreen().catch(function () {}); } catch (e) { /* plein écran refusé : le dialogue occupe déjà l'écran */ }
+  var scene = sp.querySelector(".sp-scene"); // la norme interdit le plein écran sur <dialog>
+  try { if (scene.requestFullscreen && !reduit()) scene.requestFullscreen().catch(function () {}); } catch (e) { /* plein écran refusé : le dialogue occupe déjà l'écran */ }
   if (navigator.wakeLock) navigator.wakeLock.request("screen").then(function (v) { verrou = v; }, function () { /* refusé */ });
   suivante(1);
 }
@@ -643,7 +644,7 @@ function allumage() {
 /* Veille « au métier » (75 s sans action) : des feuilles montent sur le velours */
 var veille = E.veille = { active: false };
 function initVeille() {
-  if (PAGE !== "accueil" || !MOD.veille) { veille.lancer = function () {}; veille.arreter = function () {}; return; }
+  if (PAGE !== "accueil" || !MOD.veille) return; // sans veille.lancer, la commande « veille » ramène à l'accueil
   var minut = 0, tour = 0, bulles = null, avant = null, i0 = 0;
   function armer() { clearTimeout(minut); if (!reduit()) minut = setTimeout(function () { if (!D.hidden && !D.querySelector("dialog[open]") && !(D.activeElement && D.activeElement.matches("input, textarea, select"))) lancer(); else armer(); }, 75000); }
   function lancer() {
@@ -661,13 +662,23 @@ function initVeille() {
     pas(); tour = setInterval(pas, 7000);
     setTimeout(function () { ["mousemove", "keydown", "pointerdown", "touchstart", "wheel"].forEach(function (ev) { D.addEventListener(ev, arreter, { once: true, capture: true }); }); }, 300);
   }
-  function arreter() {
+  // le geste du réveil n'agit pas sur la page cachée (une souris bouge avant le clic)
+  var reveil = -1e9, appui = 0;
+  addEventListener("pointerdown", function (x) { appui = x.timeStamp; }, true);
+  ["mousedown", "click", "auxclick"].forEach(function (n) { addEventListener(n, function (x) { if (x.detail && appui - reveil < 400) { x.preventDefault(); x.stopImmediatePropagation(); } }, true); });
+  function arreter(e) {
     if (!veille.active) return;
+    if (e && (e.key === "Enter" || e.key === " ")) {
+      var stop = function (x) { if (x === e || x.repeat) { x.preventDefault(); x.stopPropagation(); } }; stop(e); // touche tenue : ses répétitions aussi
+      addEventListener("keydown", stop, true); addEventListener("keyup", function () { removeEventListener("keydown", stop, true); }, { once: true, capture: true });
+    }
+    else if (e) reveil = e.timeStamp;
     veille.active = false; etat.veille = 0; clearInterval(tour); H.classList.remove("veille"); if (bulles) bulles.remove();
     window.appliquerAmbiance(avant.amb[0], avant.amb[1]); D.dispatchEvent(new CustomEvent("ambiance"));
     scrollTo({ top: avant.y, behavior: "instant" }); armer();
   }
   veille.lancer = lancer; veille.arreter = arreter;
+  addEventListener("storage", function (e) { if (veille.active && /^(ambiance|mode|cameleon)$/.test(e.key)) avant.amb = S.ambianceActive(); }); // changé dans une autre fenêtre
   ["mousemove", "keydown", "pointerdown", "scroll", "touchstart"].forEach(function (ev) { addEventListener(ev, function () { if (!veille.active) armer(); }, { passive: true }); });
   armer();
 }

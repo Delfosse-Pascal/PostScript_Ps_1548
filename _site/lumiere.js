@@ -70,7 +70,7 @@ var dbg = gl.getExtension("WEBGL_debug_renderer_info"); api.rendu = dbg ? gl.get
 
 function rgb(h) { h = String(h || "#000000").trim(); if (h.charAt(0) !== "#") { var m = h.match(/[\d.]+/g) || [0, 0, 0]; return [m[0] / 255, m[1] / 255, m[2] / 255]; } return [1, 3, 5].map(function (j) { return parseInt(h.substr(j, 2), 16) / 255; }); }
 var c1 = [0.29, 0.09, 0.51], c2 = [0.83, 0.69, 0.22], c3 = [0.83, 0.69, 0.22], fond = [0.043, 0.027, 0.063], niv = 0, veil = 0, ptr = [-999, -999], ptrV = [-999, -999], clic = [-999, -999, 9];
-var t0 = performance.now(), tFige = null, raf = 0, dernier = 0, k = 0, visible = true, echelle = 1, W = 0, Hh = 0;
+var t0 = performance.now(), tFige = REDUIT ? 0 : null, raf = 0, dernier = 0, k = 0, visible = true, echelle = 1, W = 0, Hh = 0;
 function lireFond() { fond = rgb(getComputedStyle(H).getPropertyValue("--fond")); }
 function taille() {
   var dpr = Math.min(window.devicePixelRatio || 1, 1.5) * echelle;
@@ -78,35 +78,35 @@ function taille() {
   if (cv.width !== W || cv.height !== Hh) { cv.width = W; cv.height = Hh; }
   api.echelle = echelle;
 }
-function palier() { var p = E.palier || 0; echelle = p >= 2 ? 0.5 : p === 1 ? 0.75 : 1; taille(); if (p >= 3) aurore("garde-fou P3"); else if (api.mode === "aurore" && api.raison === "garde-fou P3") { H.classList.remove("lumiere-aurore"); api.mode = "webgl2"; demarrer(); } }
+function palier() { var p = E.palier || 0; echelle = p >= 2 ? 0.5 : p === 1 ? 0.75 : 1; taille(); if (api.perdu) return; if (!raf && k) image(performance.now()); if (p >= 3) aurore("garde-fou P3"); else if (api.mode === "aurore" && api.raison === "garde-fou P3") { H.classList.remove("lumiere-aurore"); api.mode = "webgl2"; demarrer(); } }
 D.addEventListener("palier", palier);
 addEventListener("resize", function () { taille(); if (!raf) image(performance.now()); });
 D.addEventListener("pointermove", function (e) { ptr = [e.clientX, e.clientY]; }, { passive: true });
 D.addEventListener("pointerdown", function (e) { clic = [e.clientX, e.clientY, 0]; clic.t = performance.now(); }, { passive: true });
-D.addEventListener("ambiance", function () { var n = 0; (function f() { lireFond(); if (++n < 40) requestAnimationFrame(f); })(); }); // --fond glisse en 500 ms
+D.addEventListener("ambiance", function () { var fin = performance.now() + 700; (function f() { lireFond(); if (!raf && api.mode === "webgl2") image(performance.now()); if (performance.now() < fin) requestAnimationFrame(f); })(); }); // --fond glisse en 500 ms
 function vers(a, b, v) { for (var i = 0; i < 3; i++) a[i] += (b[i] - a[i]) * v; }
 function image(now) {
   var et = E.etat, t = tFige != null ? tFige : (now - t0) / 1000, dt = Math.min(0.1, (now - (dernier || now)) / 1000);
   if (et) {
     var cs = et.couleurs(), lisse = tFige != null || REDUIT || !k ? 1 : Math.min(1, dt * 6); // fondu des couleurs ≈ 500 ms ; 1re image : couleurs exactes
     vers(c1, rgb(cs[0]), lisse); vers(c2, rgb(cs[1]), lisse); vers(c3, rgb(cs[2] || cs[0]), lisse);
-    niv += ((et.niveau || 0) - niv) * 0.3; veil += ((et.veille || 0) - veil) * (tFige != null ? 1 : 0.05);
+    niv += ((REDUIT ? 0 : et.niveau || 0) - niv) * 0.3; veil += ((et.veille || 0) - veil) * (tFige != null ? 1 : 0.05);
     if (et.clic && et.clic.t > (clic.t || 0)) { clic = [et.clic.x, et.clic.y, 0]; clic.t = et.clic.t; }
     api.couleurs = cs;
   }
-  vers(ptrV, ptr, 0.15);
+  if (!REDUIT) vers(ptrV, ptr, 0.15);
   var z = D.getElementById("zone-plaque"), zr = [0, 0, 0, 0];
   if (z) { var r = z.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) zr = [r.left, r.top, r.width, r.height]; }
   var sx = W / innerWidth, sy = Hh / innerHeight;
   gl.viewport(0, 0, W, Hh);
   gl.uniform2f(U.res, W, Hh); gl.uniform1f(U.temps, t); gl.uniform1f(U.dpr, sx);
-  var hs = D.documentElement.scrollHeight - innerHeight; gl.uniform1f(U.defil, hs > 0 ? scrollY / hs : 0);
+  var hs = D.documentElement.scrollHeight - innerHeight; gl.uniform1f(U.defil, hs > 0 && !REDUIT ? scrollY / hs : 0);
   gl.uniform1f(U.niveau, niv); gl.uniform1f(U.veille, veil); gl.uniform1f(U.intens, 0.16);
   gl.uniform2f(U.ptr, ptrV[0] * sx, ptrV[1] * sy);
   var age = clic.t ? (now - clic.t) / 900 : 9; gl.uniform3f(U.clic, clic[0] * sx, clic[1] * sy, tFige != null ? 9 : age);
   gl.uniform3fv(U.fond, fond); gl.uniform3fv(U.c1, c1); gl.uniform3fv(U.c2, c2); gl.uniform3fv(U.c3, c3);
   gl.uniform4f(U.zone, zr[0] * sx, zr[1] * sy, zr[2] * sx, zr[3] * sy);
-  gl.uniform1fv(U.bandes, et && et.niveau ? et.bandes : new Float32Array(16));
+  gl.uniform1fv(U.bandes, et && et.niveau && !REDUIT ? et.bandes : new Float32Array(16));
   gl.drawArrays(gl.TRIANGLES, 0, 3);
   api.images = ++k; dernier = now;
 }
@@ -125,13 +125,13 @@ function demarrer() { if (!raf && !api.fige && !REDUIT && api.mode === "webgl2")
 D.addEventListener("visibilitychange", function () { if (!D.hidden) demarrer(); });
 if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible) demarrer(); }).observe(cv);
 cv.addEventListener("webglcontextlost", function (e) { e.preventDefault(); if (raf) cancelAnimationFrame(raf); raf = 0; aurore("contexte perdu"); api.perdu = true; });
-cv.addEventListener("webglcontextrestored", function () { try { compiler(); H.classList.remove("lumiere-aurore"); api.mode = "webgl2"; api.perdu = false; taille(); image(performance.now()); demarrer(); } catch (e) { aurore("restauration impossible"); } });
+cv.addEventListener("webglcontextrestored", function () { try { compiler(); H.classList.remove("lumiere-aurore"); api.mode = "webgl2"; api.perdu = false; taille(); image(performance.now()); demarrer(); palier(); } catch (e) { aurore("restauration impossible"); } });
 
 api.figer = function (t) { api.fige = true; tFige = t; if (raf) cancelAnimationFrame(raf); raf = 0; if (api.mode === "webgl2") image(performance.now()); };
 api.reprendre = function () { api.fige = false; tFige = null; demarrer(); };
 api.perdre = function () { var x = gl.getExtension("WEBGL_lose_context"); if (x) { x.loseContext(); api.retrouver = function () { x.restoreContext(); }; } };
 
 lireFond(); palier(); taille();
-image(performance.now()); // mouvement réduit : une seule image, figée
-if (REDUIT) { api.fige = true; setTimeout(function () { lireFond(); image(performance.now()); }, 300); } else demarrer();
+image(performance.now()); // mouvement réduit : image figée, repeinte seulement au défilement (la zone suit sa section) et au changement de thème
+if (REDUIT) { api.fige = true; setTimeout(function () { lireFond(); image(performance.now()); }, 300); addEventListener("scroll", function () { if (api.mode === "webgl2") image(performance.now()); }, { passive: true }); } else demarrer();
 })();

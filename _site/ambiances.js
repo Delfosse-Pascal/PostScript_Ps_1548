@@ -28,7 +28,7 @@ window.POLICES = [["Calligraphie", "'Segoe Script','Brush Script MT',cursive"], 
   };
   var v = window.ambianceVoulue();
   window.appliquerAmbiance(v[0], v[1]);
-  if (auto && auto.addEventListener) auto.addEventListener("change", function () { var w = window.ambianceVoulue(); if (w[1] === "auto") window.appliquerAmbiance(w[0], w[1]); });
+  if (auto && auto.addEventListener) auto.addEventListener("change", function () { var w = [H.getAttribute("data-ambiance"), H.getAttribute("data-mode-choisi")]; if (w[1] === "auto") { window.appliquerAmbiance(w[0], w[1]); document.dispatchEvent(new CustomEvent("ambiance")); } });
   var p = lire("police"), P = window.POLICES, k = 0;
   for (var j = 0; j < P.length; j++) if (P[j][0] === p) k = j;
   H.style.setProperty("--police", P[k][1]);

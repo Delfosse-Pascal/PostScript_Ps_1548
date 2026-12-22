@@ -76,7 +76,7 @@ Les originaux ne sont jamais modifiés.
 Node 22 ou plus et Chrome :
 
 ```
-node _site/tests/banc.mjs tout                # ou socle, modules, reduit, contraste, optique, perf, a11y, horsligne, capacites
+node _site/tests/banc.mjs tout                # ou socle, modules, reduit, contraste, optique, perf, a11y, horsligne, retouches, capacites
 python _site/tests/verifier_liens.py
 ```
 Résultats et captures dans `_site/tests/captures/`.

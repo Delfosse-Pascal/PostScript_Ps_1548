@@ -36,9 +36,9 @@ function peindre() { // hauteur = onde réelle (repos) ou spectre interpolé ent
 }
 function boucle() { peindre(); raf = m.paused ? 0 : requestAnimationFrame(boucle); }
 m.addEventListener("pics", dessiner);
-function publier() { var p = P[courant()]; if (p && p.sp) ecrire("piste", JSON.stringify({ sp: p.sp, t: +m.currentTime.toFixed(2), at: Date.now() })); }
+function publier() { var p = P[courant()]; if (p && p.sp) ecrire("piste", JSON.stringify({ sp: p.sp, n: SITE.son(p.sp).nom, t: +m.currentTime.toFixed(2), at: Date.now() })); }
 var dernierePub = 0;
-m.addEventListener("timeupdate", function () { if (!raf) peindre(); if (!m.paused && Date.now() - dernierePub > 5000) { dernierePub = Date.now(); publier(); } });
+m.addEventListener("timeupdate", function () { if (!raf) peindre(); if (!m.paused && Math.abs(Date.now() - dernierePub) > 5000) { dernierePub = Date.now(); publier(); ecrire("lecture", "1"); } });
 m.addEventListener("seeked", publier);
 m.addEventListener("play", function () { publier(); ecrire("lecture", "1"); H.classList.add("lecture-en-cours"); if (!raf) raf = requestAnimationFrame(boucle); });
 ["pause", "ended"].forEach(function (e) { m.addEventListener(e, function () { ecrire("lecture", "0"); H.classList.remove("lecture-en-cours"); }); });
