@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="fr" data-racine="../" data-bureau="../../" data-page="ecoute">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La salle d’écoute · Pentafil</title>
+<meta name="description" content="13 morceaux avec onde et spectre réels.">
+<link rel="canonical" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/">
+<link rel="icon" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/favicondepascal.png" type="image/png">
+<link rel="icon" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/favicondepascal.ico" type="image/x-icon">
+<link rel="stylesheet" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/style.css">
+<link rel="stylesheet" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/basedusite.css">
+<script src="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/script.js" defer></script>
+<script src="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/menu.js" defer></script>
+<!-- Nos fichiers APRÈS les externes : ils ont le dernier mot. capacites.js et ambiances.js sont synchrones (radar, anti-flash) -->
+<script src="../_site/capacites.js"></script>
+<script src="../_site/ambiances.js"></script>
+<link rel="stylesheet" href="../_site/site.css">
+<script src="../../11111111/_Bibliotheque_Sites/sites.js" defer></script>
+<script src="../_site/donnees.js" defer></script>
+<script src="../_site/site.js" defer></script>
+<script src="../_site/effets.js" defer></script>
+<script src="../_site/lumiere.js" defer></script>
+</head>
+<body class="page-ecoute">
+<a class="saut" href="#contenu">Aller au contenu</a>
+<div class="dock" role="toolbar" aria-label="Outils du site">
+  <a id="btn-accueil" class="dock-btn" href="../index.html" aria-label="Accueil"><span class="dock-ico" aria-hidden="true"><span class="glyphe">⌂</span></span><span class="dock-lib">Accueil</span></a>
+  <button id="btn-police" class="dock-btn" type="button" aria-label="Changer de police"><span class="dock-ico" aria-hidden="true"><span class="glyphe glyphe-police">Aa</span></span><span class="dock-lib">Calligraphie</span></button>
+  <button id="btn-ambiances" class="dock-btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-label="Thèmes : ouvrir la roue des thèmes"><span class="dock-ico" aria-hidden="true"><span class="glyphe">◐</span></span><span class="dock-lib">Thèmes</span></button>
+  <button id="btn-musique" class="dock-btn" type="button" aria-label="Musique : ouvrir le lecteur en fenêtre"><span class="dock-ico" aria-hidden="true"><i class="eq"><b></b><b></b><b></b></i><span class="glyphe">♫</span></span><span class="dock-lib">Musique</span></button>
+  <button id="btn-console" class="dock-btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-label="Console de bord (Ctrl+K)" aria-keyshortcuts="Control+K /"><span class="dock-ico" aria-hidden="true"><span class="glyphe">⌘</span></span><span class="dock-lib">Console</span></button>
+  <button id="btn-hasard" class="dock-btn" type="button" aria-label="Une partition au hasard"><span class="dock-ico" aria-hidden="true"><span class="glyphe">⚄</span></span><span class="dock-lib">Hasard</span></button>
+  <button id="btn-spectacle" class="dock-btn" type="button" aria-haspopup="dialog" aria-label="Spectacle : les partitions en plein écran"><span class="dock-ico" aria-hidden="true"><span class="glyphe">✺</span></span><span class="dock-lib">Spectacle</span></button>
+</div>
+<nav class="social-menu" aria-label="Réseaux sociaux">
+  <ul>
+    <li><a href="https://fr.pinterest.com/pascal509/mes-tableaux-tous-genre/" target="_blank" rel="noopener">Pinterest</a></li>
+    <li><a href="https://www.flickr.com/photos/delfossepascal" target="_blank" rel="noopener">Flickr</a></li>
+    <li><a href="https://www.tumblr.com/lestoilesdepascal" target="_blank" rel="noopener">Tumblr</a></li>
+    <li><a href="https://x.com/PascalDelfossee" target="_blank" rel="noopener">X</a></li>
+    <li><a href="https://www.youtube.com/c/DelfossePascal" target="_blank" rel="noopener">YouTube</a></li>
+  </ul>
+</nav>
+<header class="ancre-menu"></header>
+<canvas id="lumiere" aria-hidden="true"></canvas>
+<div id="aurore" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<div id="barre-lecture" aria-hidden="true"></div>
+<svg class="filtres" width="0" height="0" aria-hidden="true" focusable="false"><filter id="chaleur"><feTurbulence type="fractalNoise" baseFrequency=".02 .06" numOctaves="2" seed="3"><animate attributeName="baseFrequency" dur="7s" values=".02 .06;.026 .09;.02 .06" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" scale="1.5"/></filter><filter id="verre" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".008 .013" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="22" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+<main id="contenu" class="ecoute">
+<nav class="fil" aria-label="Fil d’Ariane"><a href="../index.html">Accueil</a><span aria-hidden="true"> › </span><span aria-current="page">La salle d’écoute</span></nav>
+<section class="ecoute-tete panneau tete" aria-labelledby="titre-ecoute">
+  <h1 id="titre-ecoute" class="titre-cinetique" aria-label="La salle d’écoute"><span aria-hidden="true"><span class="mot"><span class="l" style="--i:0" data-g="♩">L</span><span class="l" style="--i:1" data-g="≡">a</span></span> <span class="mot"><span class="l" style="--i:3" data-g="♬">s</span><span class="l" style="--i:4" data-g="♪">a</span><span class="l" style="--i:5" data-g="✦">l</span><span class="l" style="--i:6" data-g="♯">l</span><span class="l" style="--i:7" data-g="♭">e</span></span> <span class="mot"><span class="l" style="--i:9" data-g="♩">d</span><span class="l" style="--i:10" data-g="≡">’</span><span class="l" style="--i:11" data-g="♮">é</span><span class="l" style="--i:12" data-g="♬">c</span><span class="l" style="--i:13" data-g="♪">o</span><span class="l" style="--i:14" data-g="✦">u</span><span class="l" style="--i:15" data-g="♯">t</span><span class="l" style="--i:16" data-g="♭">e</span></span></span></h1>
+  <p class="intro">13 morceaux du dossier <code>musique</code> (2 h 06 min), du plus long au plus court. Chaque bobine porte seize fils dont la longueur suit les seize bandes
+  de fréquence mesurées sur le morceau. L’onde est calculée sur le vrai son ; un clic dessus vous place dans le morceau. Pendant la lecture, les cinq fils du fond vibrent sur le spectre.
+  Pour écouter en naviguant : <button type="button" class="bouton" id="btn-musique-page">♫ Lecteur en fenêtre</button></p>
+</section>
+<section class="pistes"><article class="piste revele" id="m1" data-son="m1" style="--i:0;--c1:#c4a4fe;--c2:#d47db8">
+  <div class="disque" aria-hidden="true"><canvas width="160" height="160"></canvas><span class="disque-etiquette"></span></div>
+  <div class="piste-corps">
+    <h2 class="piste-titre">Classic House Techo Hum</h2>
+    <p class="piste-meta"><span class="duree">1:16:36</span> · 183,8 Mo</p>
+    <p class="piste-vitre">Partition accordée (couleur la plus proche) : <a href="../pages/metier.html#tuileries" data-i="706">n° 707 · Tableaux d’une exposition : Tuileries</a></p>
+    <div class="onde onde-cliquable" data-pics="diknopplknoioijifuuuxsxnpsoufimtssttrpkpkjrooqqsqsrqrdfiknnmmlinjikopjmqrqnvsunpswvlsrjshusuo8fuuuvsriwwtzuuutjghjkpgpkjmojnlmkglijnsupfnskmsqfjmtmtylkrijpmmngkuqttvpxvikuusvruqosqrrrljpvxqlsqmpkekkxwwuolstmsnplndlkrujktjnxptorqkrqrqqqsqconponknkmnmnmlmmlkklkorstqrrststvkistvpuutprprrwvwsqttwrkorpqp" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Position dans « Classic House Techo Hum » : cliquez sur l’onde ou flèches ← →"></div>
+    <div class="piste-commandes"><button type="button" class="son-jouer piste-jouer" aria-label="Écouter « Classic House Techo Hum »"><span aria-hidden="true">▶</span></button><span class="piste-temps">0:00 / 1:16:36</span></div>
+    <audio preload="none" data-son="m1" src="../musique/Classic%20House%20Techo%20Hum%20%28152kbit_Opus%29.mp3"></audio>
+  </div>
+</article><article class="piste revele" id="m2" data-son="m2" style="--i:1;--c1:#cf9af7;--c2:#cf7bb4">
+  <div class="disque" aria-hidden="true"><canvas width="160" height="160"></canvas><span class="disque-etiquette"></span></div>
+  <div class="piste-corps">
+    <h2 class="piste-titre">A Symphony Without Time</h2>
+    <p class="piste-meta"><span class="duree">7:59</span> · 19,2 Mo</p>
+    <p class="piste-vitre">Partition accordée (couleur la plus proche) : <a href="../pages/metier.html#k401-four-hands1" data-i="357">n° 358 · Fugue en sol mineur, KV 401</a></p>
+    <div class="onde onde-cliquable" data-pics="6chfofhkfhgkikjlmkmllvigglkmnqmadbbfecfnnkkkmrgckwzpccghjnlegopoqoqopqopnqoqoggmpopnrqqpoa787c9eddmmmmnmmlnlmmmnmnfejnmnmmnigjdaibfhggcnqqopopooonomonolifnnmonnmnniagbfd9iffic5clqoomnmoooonolnmnmmmlkfjmkmonmmlljmkmklkiikmklklkkekmljkkgejildkikgefjifihkidckfhjklcgihhllidfhifkhieigejjjdacgicjhkhedf963" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Position dans « A Symphony Without Time » : cliquez sur l’onde ou flèches ← →"></div>
+    <div class="piste-commandes"><button type="button" class="son-jouer piste-jouer" aria-label="Écouter « A Symphony Without Time »"><span aria-hidden="true">▶</span></button><span class="piste-temps">0:00 / 7:59</span></div>
+    <audio preload="none" data-son="m2" src="../musique/A%20Symphony%20Without%20Time.mp3"></audio>
+  </div>
+</article><article class="piste revele" id="m3" data-son="m3" style="--i:2;--c1:#e195db;--c2:#ca7eb1">
+  <div class="disque" aria-hidden="true"><canvas width="160" height="160"></canvas><span class="disque-etiquette"></span></div>
+  <div class="piste-corps">
+    <h2 class="piste-titre">A Generation Connecter</h2>
+    <p class="piste-meta"><span class="duree">5:15</span> · 12,6 Mo</p>
+    <p class="piste-vitre">Partition accordée (couleur la plus proche) : <a href="../pages/metier.html#tallis-b-flat" data-i="623">n° 624 · O nata lux de lumine</a></p>
+    <div class="onde onde-cliquable" data-pics="8358be978eaee8ddd79f96c88bbbbbcccdeccfghgifhfhfggefjijiiijikfdfknlllmklllkmklkkkljkjjebadddddcefiiijjifeddecfefgec9djmlmklkmmmlllllllkkkpkbc9gdddcfcgehdcbeeedglmmmnmlmlmmmmmmmmnmdi98d9ghdggjjffhkjjkkkkjkmoponnnoooponoohhnnpoopnoooojkciidefcgfqsrpnoooopononnmoooppoldi5cedmhgjlblimdah8lje5gznjeesywyvx" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Position dans « A Generation Connecter » : cliquez sur l’onde ou flèches ← →"></div>
+    <div class="piste-commandes"><button type="button" class="son-jouer piste-jouer" aria-label="Écouter « A Generation Connecter »"><span aria-hidden="true">▶</span></button><span class="piste-temps">0:00 / 5:15</span></div>
+    <audio preload="none" data-son="m3" src="../musique/A%20Generation%20Connecter.mp3"></audio>
+  </div>
+</article><article class="piste revele" id="m4" data-son="m4" style="--i:3;--c1:#dda1f4;--c2:#d385ba">
+  <div class="disque" aria-hidden="true"><canvas width="160" height="160"></canvas><span class="disque-etiquette"></span></div>
+  <div class="piste-corps">
+    <h2 class="piste-titre">Beast In My Head</h2>
+    <p class="piste-meta"><span class="duree">4:47</span> · 5,8 Mo · Housenatic</p>
+    <p class="piste-vitre">Partition accordée (couleur la plus proche) : <a href="../pages/metier.html#limoges" data-i="423">n° 424 · Tableaux d’une exposition : Limoges, le marché</a></p>
+    <div class="onde onde-cliquable" data-pics="9cbabecbcggihghgefdcccbcieefggefecefeefjgefffefiefdffehggfgedghfeghggillkkmmllomlmmmlmnmlmmmlmnnnmnnonponpqpqrrpoopoppqooooopppoooooppooonnooghhjnnnnnonnpqooponpqpnppoqrqpqqqsphisnfjtjffggiuvvvwxwvttttssrmeehiedhedhhfgjljjjiiimnlklmmorrsrqrrrtrqrssssrrqsrqqrrstrsqommonnooulshjgdbgoutssrssrqstuzzh610" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Position dans « Beast In My Head » : cliquez sur l’onde ou flèches ← →"></div>
+    <div class="piste-commandes"><button type="button" class="son-jouer piste-jouer" aria-label="Écouter « Beast In My Head »"><span aria-hidden="true">▶</span></button><span class="piste-temps">0:00 / 4:47</span></div>
+    <audio preload="none" data-son="m4" src="../musique/Beast%20In%20My%20Head.mp3"></audio>
+  </div>
+</article><article class="piste revele" id="m5" data-son="m5" style="--i:4;--c1:#d892d1;--c2:#c07ba9">
+  <div class="disque" aria-hidden="true"><canvas width="160" height="160"></canvas><span class="disque-etiquette"></span></div>
+  <div class="piste-corps">
+    <h2 class="piste-titre">Squelette fond instrumental relaxant</h2>
+    <p class="piste-meta"><span class="duree">4:14</span> · 4,1 Mo</p>
+    <p class="piste-vitre">Partition accordée (couleur la plus proche) : <a href="../pages/metier.html#two-jews" data-i="707">n° 708 · Tableaux d’une exposition : Deux juifs, l’un riche et l’autre pauvre</a></p>
+    <div class="onde onde-cliquable" data-pics="2689adeegdeeefkolonloloklokpmmolojmnlphkigkhighhkjhjiehihihmmqnmqnrnopnomsolrlponilrmppoqnqnnrmqnnrnqnoonokmkkmlnkmmklkmjkmjmiklkmknkjmjnmnlkjjlkjliljnkjnijhiklkrqtquqsssxsxsqxmxrturxrwusytytuxszskkgkmrgiiirruvsvrwrtvsvqqsovoruwwuwrvyuwswuuztxvuyuysxxwqjnjlnmmjlmommkkqljrtuyuywwyuysuvuqkkkkvokomova2" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Position dans « Squelette fond instrumental relaxant » : cliquez sur l’onde ou flèches ← →"></div>
+    <div class="piste-commandes"><button type="button" class="son-jouer piste-jouer" aria-label="Écouter « Squelette fond instrumental relaxant »"><span aria-hidden="true">▶</span></button><span class="piste-temps">0:00 / 4:14</span></div>
+    <audio preload="none" data-son="m5" src="../musique/Squelette%20fond%20instrumental%20relaxant.mp3"></audio>
+  </div>
+</article><article class="piste revele" id="m6" data-son="m6" style="--i:5;--c1:#f18fb3;--c2:#c77caf">
+  <div class="disque" aria-hidden="true"><canvas width="160" height="160"></canvas><span class="disque-etiquette"></span></div>
+  <div class="piste-corps">
+    <h2 class="piste-titre">Adagio for Strings</h2>
+    <p class="piste-meta"><span class="duree">4:08</span> · 5,2 Mo</p>
+    <p class="piste-vitre">Partition accordée (couleur la plus proche) : <a href="../pages/metier.html#soprano" data-i="600">n° 601 · Psaume 42</a></p>
+    <div class="onde onde-cliquable" data-pics="a889877cb999ab9ckfcbghikmdhibfifggddfibfgfidbacfhfdegdggffgidhieiiiejzumhgfffedcdejheffggghjljlhjjkikijijjkkllkllnpuedcbcbbbacbabaaaacdcciljiijljiijjjijlkklkkljmmnmmklkjjklkmqrlllllkjnsqqqonmmmmmmnnmnnnnmnnooonononnooooooooonnnomnqqpqppoooooooopooooooppooqpqqqqqqrrqqqpqqqrmjhjedcfabbfce9bddgd9bjda77" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Position dans « Adagio for Strings » : cliquez sur l’onde ou flèches ← →"></div>
+    <div class="piste-commandes"><button type="button" class="son-jouer piste-jouer" aria-label="Écouter « Adagio for Strings »"><span aria-hidden="true">▶</span></button><span class="piste-temps">0:00 / 4:08</span></div>
+    <audio preload="none" data-son="m6" src="../musique/Adagio%20for%20Strings.mp3"></audio>
+  </div>
+</article><article class="piste revele" id="m7" data-son="m7" style="--i:6;--c1:#da91dc;--c2:#c779ae">
+  <div class="disque" aria-hidden="true"><canvas width="160" height="160"></canvas><span class="disque-etiquette"></span></div>
+  <div class="piste-corps">
+    <h2 class="piste-titre">B Pour certain je suis une connace</h2>
+    <p class="piste-meta"><span class="duree">4:07</span> · 9,9 Mo</p>
+    <p class="piste-vitre">Partition accordée (couleur la plus proche) : <a href="../pages/metier.html#gnomus" data-i="289">n° 290 · Tableaux d’une exposition : Gnomus</a></p>
+    <div class="onde onde-cliquable" data-pics="46998997863624438768abbccfccdffgdeedffdffekkgiggjggjgilhjhhkjjfba999cfgoqonsprppsqrsrrqrsopqnknsvtturtsrtsic89ahsppqpqpoqopqoppnpooqiffoqqrqqurr5c9dhlvvvuuttutsttvvtuttuttqiuqqppoiegfddhgheiffjlikih6gd8cdheafef9dccbaacmph98jjikknrrqqrqqrpqrqsrsssstsrqkwvuwuvvuutur9ad987a9pyxzxyxuwwvwwwwwxvvuutrg6511" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Position dans « B Pour certain je suis une connace » : cliquez sur l’onde ou flèches ← →"></div>
+    <div class="piste-commandes"><button type="button" class="son-jouer piste-jouer" aria-label="Écouter « B Pour certain je suis une connace »"><span aria-hidden="true">▶</span></button><span class="piste-temps">0:00 / 4:07</span></div>
+    <audio preload="none" data-son="m7" src="../musique/B%20Pour%20certain%20je%20suis%20une%20connace.mp3"></audio>
+  </div>
+</article><article class="piste revele" id="m8" data-son="m8" style="--i:7;--c1:#f892a5;--c2:#9ba34c">
+  <div class="disque" aria-hidden="true"><canvas width="160" height="160"></canvas><span class="disque-etiquette"></span></div>
+  <div class="piste-corps">
+    <h2 class="piste-titre">Pour que tu m&#x27;aimes encore</h2>
+    <p class="piste-meta"><span class="duree">3:59</span> · 4,5 Mo</p>
+    <p class="piste-vitre">Partition accordée (couleur la plus proche) : <a href="../pages/metier.html#trumpet2" data-i="702">n° 703 · Symphonie n° 3 « Héroïque »</a></p>
+    <div class="onde onde-cliquable" data-pics="1cfj98dgejcfkklfdcihdflpnlgkkkllklhceiegggeeeb54dehf667hguqosrurmtssurqrsunpqqrqoqqsqoqrkqppqpppprqrojeilfhlklijkonljkmjihmororoorpqpprmnrrtuttrsoejliegijkpuprtsvtrstuuttturstsuvtuwwvsuvsrsuutusuvtrusutptsvwuuuuupuuutsvvtuutvtqtsttttuwttuutuutusuutusuusuuuttuvutsuttutuvuutuuuustwvssuuwrlm87cgozztne3" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Position dans « Pour que tu m&#x27;aimes encore » : cliquez sur l’onde ou flèches ← →"></div>
+    <div class="piste-commandes"><button type="button" class="son-jouer piste-jouer" aria-label="Écouter « Pour que tu m&#x27;aimes encore »"><span aria-hidden="true">▶</span></button><span class="piste-temps">0:00 / 3:59</span></div>
+    <audio preload="none" data-son="m8" src="../musique/Pour%20que%20tu%20m%27aimes%20encore.mp3"></audio>
+  </div>
+</article><article class="piste revele" id="m9" data-son="m9" style="--i:8;--c1:#e593d2;--c2:#c97db0">
+  <div class="disque" aria-hidden="true"><canvas width="160" height="160"></canvas><span class="disque-etiquette"></span></div>
+  <div class="piste-corps">
+    <h2 class="piste-titre">barbados Version Fr cool</h2>
+    <p class="piste-meta"><span class="duree">3:40</span> · 3,5 Mo</p>
+    <p class="piste-vitre">Partition accordée (couleur la plus proche) : <a href="../pages/metier.html#dvoraksymph7-part-clarinetto-i" data-i="220">n° 221 · Symphonie n° 7 en ré mineur</a></p>
+    <div class="onde onde-cliquable" data-pics="016f85ac655fb55gf53gggiefcfdfdbecbedbbhnhfnpffpgnffpohhognhgijifgfkgjggi6girmttlqhwqsltsluourqossntisrrqrumu7ackqmtkrmrqjrkukrhpqjplqssmqqnskqssnomjllsnssnrjsssnstpwrutqpruptjrsosrvos69bhqjrlokopfsirlolooisknqnpmqgqlopmnlpiibe5dcfadfd5ehinijpmnlinmqjnolmgprqnqruwrvovutywzuxnuvqmbjkofcfih76gd94210000" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Position dans « barbados Version Fr cool » : cliquez sur l’onde ou flèches ← →"></div>
+    <div class="piste-commandes"><button type="button" class="son-jouer piste-jouer" aria-label="Écouter « barbados Version Fr cool »"><span aria-hidden="true">▶</span></button><span class="piste-temps">0:00 / 3:40</span></div>
+    <audio preload="none" data-son="m9" src="../musique/barbados%20Version%20Fr%20cool.mp3"></audio>
+  </div>
+</article><article class="piste revele" id="m10" data-son="m10" style="--i:9;--c1:#b391ed;--c2:#bd6fa4">
+  <div class="disque" aria-hidden="true"><canvas width="160" height="160"></canvas><span class="disque-etiquette"></span></div>
+  <div class="piste-corps">
+    <h2 class="piste-titre">Yuliet Version Full</h2>
+    <p class="piste-meta"><span class="duree">3:37</span> · 3,5 Mo</p>
+    <p class="piste-vitre">Partition accordée (couleur la plus proche) : <a href="../pages/metier.html#a4-chopin-25-02-wfp" data-i="30">n° 31 · Étude en fa mineur</a></p>
+    <div class="onde onde-cliquable" data-pics="8b989a999a99bccbccbccbdbcdfcdddcbfklklmkkjkljjjiliihjh99a9aajllmmllklmkjklmkkjklfcbccdcijkljkjkljkjklijjjlkfdcdaackmlkjklljklmnllllommfddbdcerpmonopnnmnomnmnpmnmfddddekonnoqopnoqpooopronoodceddckkkkrmmklrolmmpolmmppjjjknlnqrtrssrusqrstssrqstnghihgirrutrsuuurrrsqeeeggggggfgggtywvuvzvutuwvuffggdetsurq" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Position dans « Yuliet Version Full » : cliquez sur l’onde ou flèches ← →"></div>
+    <div class="piste-commandes"><button type="button" class="son-jouer piste-jouer" aria-label="Écouter « Yuliet Version Full »"><span aria-hidden="true">▶</span></button><span class="piste-temps">0:00 / 3:37</span></div>
+    <audio preload="none" data-son="m10" src="../musique/Yuliet%20Version%20Full.mp3"></audio>
+  </div>
+</article><article class="piste revele" id="m11" data-son="m11" style="--i:0;--c1:#e39de8;--c2:#d184b8">
+  <div class="disque" aria-hidden="true"><canvas width="160" height="160"></canvas><span class="disque-etiquette"></span></div>
+  <div class="piste-corps">
+    <h2 class="piste-titre">Cicatrice d&#x27;or</h2>
+    <p class="piste-meta"><span class="duree">3:12</span> · 7,7 Mo · Emma Delune</p>
+    <p class="piste-vitre">Partition accordée (couleur la plus proche) : <a href="../pages/metier.html#ballet" data-i="77">n° 78 · Tableaux d’une exposition : Ballet des poussins dans leurs coques</a></p>
+    <div class="onde onde-cliquable" data-pics="016em756bce945a93agsuonrvosxtnpwtkmonlklnooomljkopnqlkmoononkkgekpqoonqqqqonnnrnmummnjhegccgtprmstrrssruutqosstuxtortsvwttpocdgsuogtslqwtiovtptttsqtrutsrqrsrsutllrnefjlmiknptxutxvuyxusouvuuwvqrwvwxwvpsutjrsupuutqrtoqzvprwunowuqmqmporonwkkyuhjkyurpwuuxwuouwvxzutowwvsywuuyvuxwusvvwuwvwtwuvwuvtswwuqm92" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Position dans « Cicatrice d&#x27;or » : cliquez sur l’onde ou flèches ← →"></div>
+    <div class="piste-commandes"><button type="button" class="son-jouer piste-jouer" aria-label="Écouter « Cicatrice d&#x27;or »"><span aria-hidden="true">▶</span></button><span class="piste-temps">0:00 / 3:12</span></div>
+    <audio preload="none" data-son="m11" src="../musique/Cicatrice%20d%27or.mp3"></audio>
+  </div>
+</article><article class="piste revele" id="m12" data-son="m12" style="--i:1;--c1:#f28fbe;--c2:#cb7cb2">
+  <div class="disque" aria-hidden="true"><canvas width="160" height="160"></canvas><span class="disque-etiquette"></span></div>
+  <div class="piste-corps">
+    <h2 class="piste-titre">A les mots</h2>
+    <p class="piste-meta"><span class="duree">2:53</span> · 3,4 Mo · Epic Poem Cover</p><p class="piste-orig">Titre d’origine : « Между словами (Премьера клипа 2026) »</p>
+    <p class="piste-vitre">Partition accordée (couleur la plus proche) : <a href="../pages/metier.html#elgar-s1" data-i="246">n° 247 · Il est une douce musique</a></p>
+    <div class="onde onde-cliquable" data-pics="6fckkb97egqhc97edojgdcldpeb9idftlpgejhumrhiipnjrg94b796822c7gggknspoqrjitqololmqopnnmqpmpqotsnlqoonrqooqooqlqlogmeg3eeekmlmjngnonmnjhmkljmijnmojrhi94445268acmnssllonmnprloploqkqlphltmnlrsvplnknlnomnkokojimnflkaa6b97qromrkovuroqjqqormrff767rrtusostnnxzwsvpowsuqtlorfb689olktjrksomwxnquqtmukkwldadeqpf6" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Position dans « A les mots » : cliquez sur l’onde ou flèches ← →"></div>
+    <div class="piste-commandes"><button type="button" class="son-jouer piste-jouer" aria-label="Écouter « A les mots »"><span aria-hidden="true">▶</span></button><span class="piste-temps">0:00 / 2:53</span></div>
+    <audio preload="none" data-son="m12" src="../musique/A%20les%20mots.mp3"></audio>
+  </div>
+</article><article class="piste revele" id="m13" data-son="m13" style="--i:2;--c1:#e498e8;--c2:#d27fb7">
+  <div class="disque" aria-hidden="true"><canvas width="160" height="160"></canvas><span class="disque-etiquette"></span></div>
+  <div class="piste-corps">
+    <h2 class="piste-titre">Ça m&#x27;apprendra</h2>
+    <p class="piste-meta"><span class="duree">2:29</span> · 6 Mo</p>
+    <p class="piste-vitre">Partition accordée (couleur la plus proche) : <a href="../pages/metier.html#jpsfotfbassoon" data-i="317">n° 318 · La Plus Belle des belles (marche)</a></p>
+    <div class="onde onde-cliquable" data-pics="55599722b973336a66772234aaefc8debe9dcaahdedghgeeffegfcffeddc8748coolcdniocerokcdnqnonca988a6acniihegiiikrnkhgpqnnprnkfd6342mkedcneeccmedccbmccjljjkokjkjpjiiiecc99acorqpoqlpllqonnmpspsqd9b8a8786635abaa9abrnnnnqqpoqqnlkieeghpnolnqnroorqonneeefcaa75775776785565468xyxxyyyyzzwwvwrcded86666666656665344110" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Position dans « Ça m&#x27;apprendra » : cliquez sur l’onde ou flèches ← →"></div>
+    <div class="piste-commandes"><button type="button" class="son-jouer piste-jouer" aria-label="Écouter « Ça m&#x27;apprendra »"><span aria-hidden="true">▶</span></button><span class="piste-temps">0:00 / 2:29</span></div>
+    <audio preload="none" data-son="m13" src="../musique/%C3%87a%20m%27apprendra.mp3"></audio>
+  </div>
+</article></section>
+</main>
+<footer class="ruban" aria-label="Ruban de fils : toutes les partitions"></footer>
+</body>
+</html>

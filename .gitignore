@@ -1,0 +1,17 @@
+# Liste blanche : seuls les fichiers texte de la racine et des sous-dossiers directs sont versionnés.
+*
+!*/
+# Profondeur : tout dossier de niveau 2 ou plus est ignoré (ex. _site/tests/, _site/cache/)
+/*/*/
+!.gitignore
+!*.html
+!*.htm
+!*.css
+!*.js
+!*.json
+!*.md
+!*.txt
+!*.py
+# Propre à la machine
+Thumbs.db
+desktop.ini

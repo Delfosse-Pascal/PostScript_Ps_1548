@@ -1,0 +1,22 @@
+{
+ "id": "PostScript_Ps_1548",
+ "titre": "Pentafil — 789 partitions tissées d’or",
+ "date": "2026-12-22",
+ "palette": "royal",
+ "medias": 802,
+ "types": [
+  "partitions",
+  "PostScript",
+  "musique",
+  "audio"
+ ],
+ "apercu": "_site/apercu.jpg",
+ "curseur": {
+  "forme": "navette de tisserand en fuseau de 38 px qui tourne dans le sens du mouvement, bobine au cœur",
+  "centre": "point ivoire #fff6dc de 4 px dans un anneau d'or #d4af37 cerclé de velours #0b0710, exactement sur le point visé",
+  "couleur": "fil d'or ; sur une partition, le fil de sa famille d'instruments (or, ambre, émeraude, grenat, améthyste, rose, tilleul, chanvre, ivoire)",
+  "trainee": "un seul fil d'or continu attaché à la navette, qui pend et ondule sous son poids (corde de 28 nœuds)",
+  "survol": "cinq fils de portée se tendent sous la carte + étiquette « ≣ Tisser · titre · partie · pages · armure »",
+  "clic": "coup de peigne : neuf dents parallèles s'abattent + 8 à 14 brins de fil coupés + pincement des cinq fils dans le shader"
+ }
+}
